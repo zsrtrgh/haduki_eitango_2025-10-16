@@ -56170,6 +56170,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const isKnown = wordStates[item.num] === 'known';
             const labelText = isKnown ? 'これは知ってる' : 'これは知らない！';
             const labelClass = isKnown ? 'known' : 'unknown';
+            
+            card.style.borderColor = color;
 
             card.innerHTML = `
                 <h3><span class="colored-word" style="border-color: ${color};">${word}</span></h3>
