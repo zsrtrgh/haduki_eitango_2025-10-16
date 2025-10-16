@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>英単語 ハイブリッド仕分けツール</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app-container">
+        <header>
+            <div class="mode-switcher">
+                <button id="focus-mode-btn" class="active">🧠 集中</button>
+                <button id="review-mode-btn">📚 一覧</button>
+                <button id="grid-mode-btn">📇 カード</button>
+            </div>
+            <div class="header-actions">
+                <button id="download-btn">JSON DL</button>
+                <button id="reset-btn" title="進捗をリセット">⚙️</button>
+            </div>
+        </header>
+
+        <div id="focus-view" class="view active">
+            <div class="progress-stats">
+                <div class="progress-bar-container">
+                    <div id="progress-bar"></div>
+                </div>
+                <span id="counter">0 / 0</span>
+            </div>
+            <main id="card-area">
+                <div id="word-card-focus"></div>
+            </main>
+            <div id="finished-message" class="message" style="display: none;">
+                🎉 全ての単語を仕分けました！ 🎉
+            </div>
+            <div class="controls">
+                <button class="control-btn unknown-btn" id="unknown-btn"><span class="key-hint">←</span> ❓ 知らない</button>
+                <button class="control-btn undo-btn" id="undo-btn" disabled>↩️ 戻す</button>
+                <button class="control-btn known-btn" id="known-btn">✅ 知ってる <span class="key-hint">→</span></button>
+            </div>
+        </div>
+
+        <div id="review-view" class="view">
+            <div class="review-columns">
+                <div class="column" id="known-column">
+                    <div class="column-header">
+                        <h3>✅ 知ってる (<span id="known-count">0</span>)</h3>
+                        <input type="text" id="known-search" placeholder="検索...">
+                    </div>
+                    <div class="list-container" id="known-list"></div>
+                </div>
+                <div class="column" id="unknown-column">
+                    <div class="column-header">
+                        <h3>❓ 知らない (<span id="unknown-count">0</span>)</h3>
+                        <input type="text" id="unknown-search" placeholder="検索...">
+                    </div>
+                    <div class="list-container" id="unknown-list"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="grid-view" class="view">
+            <div id="card-grid-container">
+                </div>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="hidden">
+        <div id="modal-content">
+            <h2>進捗をリセットしますか？</h2>
+            <p>すべての仕分けデータが削除され、最初からになります。この操作は元に戻せません。</p>
+            <div class="modal-actions">
+                <button id="modal-cancel-btn">キャンセル</button>
+                <button id="modal-confirm-btn" class="danger">リセットする</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
